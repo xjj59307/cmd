@@ -1,5 +1,6 @@
 package com.github.dakusui.cmd;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -36,7 +37,7 @@ public interface Shell {
 
     Impl(String program, List<String> options) {
       this.program = program;
-      this.options = options;
+      this.options = new ArrayList<>(options);
     }
 
     public String program() {
