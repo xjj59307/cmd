@@ -1,6 +1,7 @@
 package com.github.dakusui.cmd.ut;
 
 import com.github.dakusui.cmd.Cmd;
+import com.github.dakusui.cmd.Shell;
 import com.github.dakusui.cmd.StreamableQueue;
 import com.github.dakusui.cmd.exceptions.CommandExecutionException;
 import com.github.dakusui.cmd.exceptions.UnexpectedExitValueException;
@@ -33,6 +34,15 @@ public class CmdTest extends TestUtils.TestBase {
 
   @Rule
   public TemporaryFolder folder = new TemporaryFolder();
+
+  @Test(timeout = 3_000)
+  public void givenBuiltShell$whenBuilderOptionsCleared$thenOriginalShellStillRuns() {
+    Shell.Builder.ForLocal builder = new Shell.Builder.ForLocal();
+    Shell shell = builder.build();
+    builder.clearOptions();
+
+    assertEquals("hello", cmd(shell, "echo hello").stream().collect(Collectors.joining()));
+  }
 
   @Test(timeout = 3_000)
   public void teeExample1() {
